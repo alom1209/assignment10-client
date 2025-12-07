@@ -6,11 +6,15 @@ import Footer from '../components/Footer';
 const Mainlayout = () => {
     return (
         <div>
-           <header>
+           <header >
             <Navbar></Navbar>
            </header>
-            <Outlet></Outlet>
-            <Footer></Footer>
+            <main>
+                <Outlet></Outlet>
+            </main>
+           <footer className=''>
+             <Footer></Footer>
+           </footer>
         </div>
     );
 };

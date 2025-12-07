@@ -1,168 +1,88 @@
-import React, { useEffect, useState } from 'react';
-import { GoHomeFill } from 'react-icons/go';
-import { ImBoxAdd } from 'react-icons/im';
-import { IoLogoModelS } from 'react-icons/io';
-import { IoLogIn, IoLogOut } from 'react-icons/io5';
-import { LuRotate3D } from 'react-icons/lu';
-import { NavLink ,Link} from 'react-router';
+
+import React from 'react';
+import { FaUserCog, FaUserPlus } from 'react-icons/fa';
+import { FiLogIn } from 'react-icons/fi';
+import { IoMdAddCircle } from 'react-icons/io';
+import { IoHome, IoLogInOutline } from 'react-icons/io5';
+import { MdCalendarMonth, MdHomeRepairService } from 'react-icons/md';
+import { Link, NavLink } from 'react-router';
 
 const Navbar = () => {
-    const[user,setUser]=useState(null)
-     const [theme, setTheme] = useState(localStorage.getItem('theme') || "light")
-
-  useEffect(() => {
-    const html = document.querySelector('html')
-     html.setAttribute("data-theme", theme)
-     localStorage.setItem("theme", theme)
-  }, [theme])
-
-
-  const handleTheme = (checked) => {
-    setTheme(checked ? "dark": "light")
-  }
-    return (
-        <div className="navbar py-0 min-h-0 z-1 shadow-sm rounded-full glass-card max-w-7xl">
-      <div className="navbar-start">
-        <div className="dropdown">
-          <div tabIndex={0} role="button" className="btn btn-ghost md:hidden">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              {" "}
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 6h16M4 12h8m-8 6h16"
-              />{" "}
-            </svg>
-          </div>
-          <ul
-            tabIndex="-1"
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
-          >
-            <li>
-              <NavLink to={"/"}>
-                <GoHomeFill />
-                Home
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to={"/all-models"}>
-                <IoLogoModelS /> All Models
-              </NavLink>
-            </li>
-          </ul>
-        </div>
-        <Link to={"/"} className="flex items-center gap-1 text-xl font-bold">
-          <LuRotate3D /> 3D Models Hub
-        </Link>
-      </div>
-      <div className="navbar-center hidden md:flex">
-        <ul className="menu menu-horizontal px-1 gap-10">
-          <li>
-            <NavLink to={"/"}>
-              <GoHomeFill />
-              Home
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to={"/all-models"}>
-              <IoLogoModelS /> All Models
-            </NavLink>
-          </li>
-          <li>
-            <NavLink to={"/add-model"}>
-             <ImBoxAdd /> Add model
-            </NavLink>
-          </li>
-{/* 
-          <li>
-            <NavLink to={"/profile"}>
-              <FaUser /> Profile
-            </NavLink>
-          </li> */}
-        </ul>
-      </div>
-      <div className="navbar-end gap-3">
-        {user ? (
-          <div className="dropdown dropdown-end z-50">
-            <div
-              tabIndex={0}
-              role="button"
-              className="btn btn-ghost btn-circle avatar"
-            >
-              <div className="w-9 border-2 border-gray-300 rounded-full">
-                <img
-                  alt="Tailwind CSS Navbar component"
-                  referrerPolicy="no-referrer"
-                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-                />
-              </div>
-            </div>
-            <ul
-              tabIndex="-1"
-              className="menu  menu-sm dropdown-content bg-base-100 rounded-box z-50 mt-3 w-52 p-2 shadow"
-            >
-              <div className=" pb-3 border-b border-b-gray-200">
-                <li className="text-sm font-bold">user displayname</li>
-                <li className="text-xs">user email</li>
-              </div>
-              <li className="mt-3">
-                <Link to={"/profile"}>
-                  <FaUser /> Profile
-                </Link>
-              </li>
-
-              <li>
-                <Link to={"/my-models"}>
-                  My Models
-                </Link>
-              </li>
-
-              <li >
-                <Link to={"/my-downloads"}>
-                 My Downloads
-                </Link>
-              </li>
-
-              <input
-           onChange={(e)=> handleTheme(e.target.checked)}
-           type="checkbox"
-           defaultChecked={localStorage.getItem('theme') === "dark"}
-           className="toggle"/>
-              
-              <li>
-                <a>
-                  {" "}
-                  <FaGear /> Settings
-                </a>
-              </li>
-              <li>
-                <button
-                //   onClick={signOutUser}
-                  className="btn btn-xs text-left bg-linear-to-r from-pink-500 to-red-500 text-white"
-                >
-                  <IoLogOut /> Logout
-                </button>
-              </li>
-            </ul>
-          </div>
-        ) : (
-          <Link
-            to={"/auth/login"}
-            className="btn rounded-full border-gray-300  btn-sm bg-linear-to-r from-pink-500 to-red-500 text-white"
-          >
-            {" "}
-            <IoLogIn /> Login
-          </Link>
-        )}
-      </div>
+    const links=<>
+    <div className='flex flex-col lg:flex-row gap-2 lg:gap-5'>
+         <NavLink  className='font-medium text-[16px] mr-6' to='/'>
+     <div className='flex gap-1 justify-center items-center'>
+        <IoHome />Home
+     </div>
+     </NavLink>
+     <NavLink  className='font-medium text-[16px] mr-6' to='/services'>
+     <div className='flex gap-1 justify-center items-center'>
+        <MdHomeRepairService
+ />Services
+     </div>
+     </NavLink>
+     <NavLink  className='font-medium text-[16px] mr-6' to='/Add-services'>
+     <div className='flex gap-1 justify-center items-center'>
+        <IoMdAddCircle
+ />Add Service
+     </div>
+     </NavLink>
+     <NavLink  className='font-medium text-[16px] mr-6' to='/My-service'>
+     <div className='flex gap-1 justify-center items-center'>
+        <FaUserCog
+ />My Services
+     </div>
+     </NavLink>
+     <NavLink  className='font-medium text-[16px] mr-6' to='/My-bookings'>
+     <div className='flex gap-1 justify-center items-center'>
+        <MdCalendarMonth
+ />My Bookings
+     </div>
+     </NavLink>
     </div>
+    </>
+    return (
+       <div className=" navbar bg-base-100 shadow-sm">
+  
+<div className="navbar-start">
+    <div className="dropdown">
+      <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
+      </div>
+      <ul
+        tabIndex="-1"
+        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+       {links}
+      </ul>
+    </div>
+    <Link to='/' className=" text-xl">
+        <p className='text-2xl font-bold'>Home<span className='bg-gradient-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent '>Hero</span></p>
+    </Link>
+  </div>
+  <div className="navbar-center hidden lg:flex">
+    <ul className="menu menu-horizontal px-1">
+     {links}
+    </ul>
+  </div>
+  <div className="navbar-end">
+  <div className='flex gap-1'>
+            <Link className='btn btn-primary hover:btn-secondary hover:scale-103' to='/auth/login' >
+    <div className='flex items-center gap-1
+    '>
+        <IoLogInOutline />
+        <p>Log in</p>
+    </div>
+    </Link>
+            <Link className='btn btn-neutral hover:btn-secondary hover:scale-103' to='/auth/register' >
+    <div className='flex items-center gap-1
+    '>
+        <FaUserPlus /> 
+        <p>Register</p>
+    </div>
+    </Link>
+          </div>
+  </div>
+</div>
     );
 };
 
