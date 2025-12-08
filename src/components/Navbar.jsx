@@ -10,30 +10,30 @@ import { Link, NavLink } from 'react-router';
 const Navbar = () => {
     const links=<>
     <div className='flex flex-col lg:flex-row gap-2 lg:gap-5'>
-         <NavLink  className='font-medium text-[16px] mr-6' to='/'>
+         <NavLink className={({isActive}) => isActive?'text-blue-600 border-b-2 border-blue-600 font-medium text-[16px] mr-6 ':'font-medium  text-[16px] mr-6 hover:text-blue-600'} to='/'>
      <div className='flex gap-1 justify-center items-center'>
         <IoHome />Home
      </div>
      </NavLink>
-     <NavLink  className='font-medium text-[16px] mr-6' to='/services'>
+     <NavLink  className={({isActive}) => isActive?'text-blue-600 border-b-2 border-blue-600 font-medium text-[16px] mr-6 ':'font-medium  text-[16px] mr-6 hover:text-blue-600'} to='/services'>
      <div className='flex gap-1 justify-center items-center'>
         <MdHomeRepairService
  />Services
      </div>
      </NavLink>
-     <NavLink  className='font-medium text-[16px] mr-6' to='/Add-services'>
+     <NavLink  className={({isActive}) => isActive?'text-blue-600 border-b-2 border-blue-600 font-medium text-[16px] mr-6 ':'font-medium  text-[16px] mr-6 hover:text-blue-600'} to='/Add-services'>
      <div className='flex gap-1 justify-center items-center'>
         <IoMdAddCircle
  />Add Service
      </div>
      </NavLink>
-     <NavLink  className='font-medium text-[16px] mr-6' to='/My-service'>
+     <NavLink   className={({isActive}) => isActive?'text-blue-600 border-b-2 border-blue-600 font-medium text-[16px] mr-6 ':'font-medium  text-[16px] mr-6 hover:text-blue-600'} to='/My-service'>
      <div className='flex gap-1 justify-center items-center'>
         <FaUserCog
  />My Services
      </div>
      </NavLink>
-     <NavLink  className='font-medium text-[16px] mr-6' to='/My-bookings'>
+     <NavLink  className={({isActive}) => isActive?'text-blue-600 border-b-2 border-blue-600 font-medium text-[16px] mr-6 ':'font-medium  text-[16px] mr-6 hover:text-blue-600'} to='/My-bookings'>
      <div className='flex gap-1 justify-center items-center'>
         <MdCalendarMonth
  />My Bookings
@@ -70,14 +70,14 @@ const Navbar = () => {
     <div className='flex items-center gap-1
     '>
         <IoLogInOutline />
-        <p>Log in</p>
+        <p className='font-semibold text-[16px]'>Log in</p>
     </div>
     </Link>
             <Link className='btn btn-neutral hover:btn-secondary hover:scale-103' to='/auth/register' >
     <div className='flex items-center gap-1
     '>
         <FaUserPlus /> 
-        <p>Register</p>
+        <p className='font-semibold text-[16px]'>Register</p>
     </div>
     </Link>
           </div>
